@@ -1,0 +1,46 @@
+{% load static %}
+{% comment %} ============================================================
+   NAV BAR — Figma "Dev Handoff" › Desktop screen › Hero (nav strip)
+   Animations (Figma notes), driven by pd/static/pd/js/hero.js:
+     • Hides on scroll down, comes back on scroll up
+     • Link text scrambles on hover and settles on the same word (ref: text-scramble-button)
+     • REGISTER: tilt + zoom on hover
+   Mobile (iPhone frame): logo + hamburger that opens a full-screen menu.
+   ============================================================ {% endcomment %}
+<header class="fixed inset-x-0 top-0 z-50 bg-pd-ink" data-pd-nav>
+  <nav class="mx-auto flex h-[56px] max-w-[1440px] items-center justify-between px-4 md:h-[94px] md:px-[27px]" aria-label="Main">
+    <a href="#about-us" class="shrink-0" aria-label="Parliamentary Debate, home">
+      <img src="{% static 'pd/img/hero/nav-logo.webp' %}" alt="" width="188" height="33" class="h-[22px] w-auto md:h-[33px]">
+    </a>
+
+    {# Desktop links #}
+    <ul class="hidden items-center gap-[clamp(20px,3.2vw,46px)] md:flex">
+      <li><a href="#about-us" class="font-milker text-[clamp(16px,1.75vw,25px)] leading-none uppercase text-pd-cream" data-scramble>About us</a></li>
+      <li><a href="#highlights" class="font-milker text-[clamp(16px,1.75vw,25px)] leading-none uppercase text-pd-cream" data-scramble>Highlights</a></li>
+      <li><a href="#prizes" class="font-milker text-[clamp(16px,1.75vw,25px)] leading-none uppercase text-pd-cream" data-scramble>Prizes</a></li>
+      <li><a href="#contact-us" class="font-milker text-[clamp(16px,1.75vw,25px)] leading-none uppercase text-pd-cream" data-scramble>Contact us</a></li>
+      <li>
+        <a href="#registration-fee"
+           class="ml-[clamp(0px,1vw,12px)] inline-flex h-[clamp(40px,3.75vw,54px)] w-[clamp(160px,17.4vw,250px)] items-center justify-center rounded-[16px] bg-pd-pink font-milker text-[clamp(20px,2.2vw,32px)] leading-none uppercase text-white will-change-transform"
+           data-tilt>Register</a>
+      </li>
+    </ul>
+
+    {# Mobile menu button #}
+    <button type="button" class="relative flex size-10 items-center justify-center md:hidden"
+            aria-expanded="false" aria-controls="pd-mobile-menu" aria-label="Open menu" data-nav-toggle>
+      <span class="absolute h-[2px] w-5 -translate-y-[6px] bg-pd-cream transition-transform duration-300" data-nav-bar="1"></span>
+      <span class="absolute h-[2px] w-5 bg-pd-cream transition-opacity duration-300" data-nav-bar="2"></span>
+      <span class="absolute h-[2px] w-5 translate-y-[6px] bg-pd-cream transition-transform duration-300" data-nav-bar="3"></span>
+    </button>
+  </nav>
+
+  {# Mobile full-screen menu #}
+  <div id="pd-mobile-menu" class="fixed inset-x-0 bottom-0 top-[56px] hidden flex-col items-center justify-center gap-8 bg-pd-ink md:hidden" data-nav-menu inert>
+    <a href="#about-us" class="font-milker text-[32px] uppercase text-pd-cream" data-nav-link>About us</a>
+    <a href="#highlights" class="font-milker text-[32px] uppercase text-pd-cream" data-nav-link>Highlights</a>
+    <a href="#prizes" class="font-milker text-[32px] uppercase text-pd-cream" data-nav-link>Prizes</a>
+    <a href="#contact-us" class="font-milker text-[32px] uppercase text-pd-cream" data-nav-link>Contact us</a>
+    <a href="#registration-fee" class="mt-4 inline-flex h-[54px] w-[220px] items-center justify-center rounded-[16px] bg-pd-pink font-milker text-[28px] uppercase text-white" data-nav-link>Register</a>
+  </div>
+</header>

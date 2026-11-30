@@ -1,0 +1,54 @@
+{% load static %}
+{% comment %} ============================================================
+   HERO — Figma "Dev Handoff" › Desktop screen › Hero Section
+   Animations (Figma notes), driven by pd/static/pd/js/hero.js:
+     • Landing: the sticker collage (Frames page) flies out of the frame to reveal the hero
+     • Megaphones follow the cursor and point towards it
+     • REGISTER: shift button (same as the fee cards)
+   Mobile (iPhone frame): mouth on top, title + intro text below, no megaphones.
+   ============================================================ {% endcomment %}
+
+{# ---------- Landing intro: Figma "frame 1 → Hero Section" smart-animate. The collage is cut into 20 stickers that fly off-screen in 1s ---------- #}
+<div class="pointer-events-none fixed inset-0 z-[60] hidden overflow-hidden bg-black [.pd-js:not(.pd-intro-done)_&]:block" aria-hidden="true" data-pd-intro data-sticker-dir="{% static 'pd/img/hero/' %}">
+  {% for piece in "01234567890123456789" %}
+    <div class="absolute bg-no-repeat will-change-transform" data-intro-piece="{{ forloop.counter0 }}"
+         style="background-image:url('{% static 'pd/img/hero/collage.webp' %}')"></div>
+  {% endfor %}
+</div>
+
+<section id="about-us" class="relative overflow-hidden bg-black pt-[56px] md:h-[max(640px,min(100svh,1024px))] md:pt-[94px]" data-pd-hero aria-labelledby="hero-title">
+  <div class="relative mx-auto h-full max-w-[1440px]">
+
+    {# Mouth #}
+    <img src="{% static 'pd/img/hero/mouth.webp' %}" alt="" width="546" height="748"
+         class="mx-auto mt-6 block max-md:[mask-image:linear-gradient(to_bottom,#000_45%,transparent_92%)] w-[78%] max-w-[420px] md:absolute md:left-1/2 md:top-[4.84%] md:mt-0 md:h-[80.2%] md:opacity-[0.56] md:w-auto md:max-w-none md:-translate-x-1/2"
+         data-hero-mouth>
+
+    {# Title + copy #}
+    <div class="relative z-10 -mt-[46%] px-5 text-center md:absolute md:inset-x-0 md:top-[32.3%] md:mt-0 md:px-0">
+      <h1 id="hero-title" class="font-milker uppercase leading-[0.9] text-pd-cream">
+        <span class="block text-[clamp(26px,6.6vw,96px)] md:text-[clamp(26px,6.95vw,100px)]" data-hero-line>Parliamentary</span>
+        <span class="block text-[clamp(58px,14.1vw,204px)] md:mt-[2.3vw] md:text-[clamp(58px,14.7vw,212px)]" data-hero-line>Debate</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-[300px] font-yoon text-[13px] leading-snug text-pd-cream md:hidden" data-hero-copy>
+        Alcheringa, IIT Guwahati in its 27th incarnation presents to you another edition of its very own debate tournament: The Alcheringa Parliamentary Debate.
+      </p>
+    </div>
+
+    {# Register (shift button) #}
+    <div class="relative z-10 mt-8 flex justify-center pb-16 md:absolute md:inset-x-0 md:bottom-[6.9%] md:mt-0 md:pb-0" data-hero-cta>
+      <a href="#registration-fee" aria-label="Register" class="inline-flex items-center gap-[10px]" data-shift>
+        <span data-shift-pill class="inline-flex h-[44px] w-[180px] items-center justify-center rounded-[16px] bg-pd-pink font-milker text-[22px] leading-none uppercase text-white md:h-[58px] md:w-[258px] md:text-[32px]">Register</span>
+        <span data-shift-icon class="inline-flex size-[44px] items-center justify-center rounded-[14px] bg-pd-pink md:size-[58px] md:rounded-[16px]">
+          <svg viewBox="0 0 59 59" class="size-[60%]" fill="none" aria-hidden="true"><path d="M40 40V20H20M40 20L20 39.4" stroke="white" stroke-width="5" stroke-linecap="round"/></svg>
+        </span>
+      </a>
+    </div>
+
+    {# Megaphones (desktop) — rotate towards the cursor #}
+    <img src="{% static 'pd/img/hero/megaphone-left.webp' %}" alt="" width="257" height="309"
+         class="absolute bottom-[1%] left-[4.5%] hidden h-[30%] w-auto origin-[45%_85%] md:block" data-megaphone="left">
+    <img src="{% static 'pd/img/hero/megaphone-right.webp' %}" alt="" width="257" height="309"
+         class="absolute bottom-[1%] right-[4.5%] hidden h-[30%] w-auto origin-[55%_85%] md:block" data-megaphone="right">
+  </div>
+</section>
