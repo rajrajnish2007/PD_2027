@@ -7,8 +7,14 @@
   <span class="absolute left-0 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pd-lime" data-pd-cursor-dot="0"></span>
 </div>
 
+{# MOTION SWITCH. false = animations always play (even if the computer says "reduce motion").   #}
+{# true = respect the visitor's "reduce motion" setting (switch to true for the public launch). #}
+<script>window.PD_RESPECT_REDUCED_MOTION = false;</script>
+
 <script src="{% static 'pd/vendor/gsap/gsap.min.js' %}"></script>
 <script src="{% static 'pd/vendor/gsap/ScrollTrigger.min.js' %}"></script>
 <script src="{% static 'pd/vendor/gsap/SplitText.min.js' %}"></script>
 <script src="{% static 'pd/vendor/gsap/Observer.min.js' %}"></script>
+<script src="{% static 'pd/vendor/gsap/ScrambleTextPlugin.min.js' %}"></script>
 <script src="{% static 'pd/js/sections.js' %}"></script>
+<script src="{% static 'pd/js/hero.js' %}"></script>

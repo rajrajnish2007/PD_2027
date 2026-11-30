@@ -4,7 +4,7 @@
  *
  * Every block looks for its own data-* hooks and quietly does nothing if they're
  * missing, so this file is safe to load on any page.
- * Everything respects prefers-reduced-motion.
+ * Reduced-motion is respected only when window.PD_RESPECT_REDUCED_MOTION is true (partials/pd_scripts.html).
  */
 (function () {
   "use strict";
@@ -12,10 +12,11 @@
 
   gsap.registerPlugin(ScrollTrigger, SplitText, Observer);
 
-  var MOTION_OK = "(prefers-reduced-motion: no-preference)";
+  var RESPECT = window.PD_RESPECT_REDUCED_MOTION === true; // see partials/pd_scripts.html
+  var MOTION_OK = RESPECT ? "(prefers-reduced-motion: no-preference)" : "(min-width: 0px)";
   var REDUCED = "(prefers-reduced-motion: reduce)";
   var prefersReduced = function () {
-    return window.matchMedia(REDUCED).matches;
+    return RESPECT && window.matchMedia(REDUCED).matches;
   };
 
   /* ------------------------------------------------------------------
