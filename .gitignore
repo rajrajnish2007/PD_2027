@@ -1,8 +1,11 @@
-asgiref==3.12.1
-Django==6.1.2
-sqlparse==0.6.0
-tzdata==2026.5
-env/
 .venv/
-db.sqlite3
+venv/
+env/
+node_modules/
 __pycache__/
+*.py[cod]
+db.sqlite3
+staticfiles/
+.env
+.env.*
+!.env.example

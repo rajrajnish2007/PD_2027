@@ -356,6 +356,7 @@
     if (!intro || !hero || prefersReduced() || window.scrollY > 40) {
       html.classList.add("pd-intro-done"); html.style.overflow = ""; return;
     }
+    html.classList.add("pd-js");
     html.style.overflow = "hidden";
     intro.style.backgroundColor = "#000"; // cover the hero while the stickers load
     loadStickers(5000).then(
