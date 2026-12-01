@@ -11,22 +11,14 @@
 @source "../pd/templates";
 @source "../pd/static/pd/js";
 
-/* ---------- Fonts (from the Figma stylesheet) ----------
-   Drop the licensed font files into pd/static/pd/fonts/ with these names.
-   Until they exist, the Google Fonts fallbacks loaded in partials/pd_head.html are used. */
+/* ---------- Fonts ----------
+   Milker is bundled as OTF. YDYoonche is not included, so it uses the Google
+   Fonts fallback loaded in partials/pd_head.html. Every URL here must exist
+   for WhiteNoise's manifest static storage during deployment. */
 @font-face {
   font-family: "Milker";
-  src: url("../fonts/Milker-Regular.woff2") format("woff2"),
-       url("../fonts/Milker-Regular.otf") format("opentype");
+  src: url("../fonts/Milker-Regular.otf") format("opentype");
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "YDYoonche";
-  src: url("../fonts/YDYoonche-M.woff2") format("woff2"),
-       url("../fonts/YDYoonche-M.otf") format("opentype");
-  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
