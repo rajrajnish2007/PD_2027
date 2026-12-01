@@ -76,6 +76,108 @@
   .pd-preserve {
     transform-style: preserve-3d;
   }
+
+  .pd-footer-bottom {
+    background: #000;
+    border-top: 1px solid rgb(255 255 255 / 0.35);
+  }
+  .pd-footer-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #faf3e0;
+    font-family: "Archivo", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color 180ms ease;
+  }
+  .pd-footer-contact:hover,
+  .pd-footer-contact:focus-visible {
+    color: #fff;
+  }
+  .pd-footer-contact__dot {
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    background: #9ca3af;
+  }
+  .pd-footer-team {
+    position: relative;
+  }
+  .pd-footer-team__trigger {
+    color: #faf3e0;
+    text-decoration: underline;
+    text-decoration-color: rgb(250 243 224 / 0.42);
+    text-underline-offset: 4px;
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+  }
+  .pd-footer-team__trigger:hover,
+  .pd-footer-team__trigger:focus-visible {
+    color: #fff;
+    text-decoration-color: #fff;
+    outline: none;
+  }
+  .pd-footer-team__trigger:focus-visible {
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.55);
+  }
+  .pd-footer-team__popover {
+    position: absolute;
+    z-index: 20;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    width: min(230px, calc(100vw - 32px));
+    padding: 16px 18px;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 16px;
+    background: #15171e;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.42);
+    color: #faf3e0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 8px);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    text-align: left;
+  }
+  .pd-footer-team__popover::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-right: 1px solid rgb(255 255 255 / 0.1);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    background: #15171e;
+    content: "";
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .pd-footer-team:hover .pd-footer-team__popover,
+  .pd-footer-team:focus-within .pd-footer-team__popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  .pd-footer-team__heading {
+    margin: 0 0 9px;
+    color: #fff;
+    font-family: "Archivo", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+  .pd-footer-team__members {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: rgb(250 243 224 / 0.86);
+    font-family: "Outfit", Arial, sans-serif;
+    font-size: 13px;
+  }
 }
 
 /* Custom cursor: only hide the system cursor when the JS cursor is running on a mouse */
