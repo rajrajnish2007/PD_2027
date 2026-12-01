@@ -1,0 +1,48 @@
+{% load static %}
+<div class="pd-loader" data-pd-loader role="status" aria-live="polite" aria-label="Loading Parliamentary Debate">
+  <div class="pd-loader__content">
+    <div class="pd-loader__orbit" aria-hidden="true">
+      <span class="pd-loader__orbit-dot"></span>
+      <span class="pd-loader__orbit-core">PD</span>
+    </div>
+    <p class="pd-loader__event">ALCHERINGA 2027</p>
+    <p class="pd-loader__title">PARLIAMENTARY<br>DEBATE</p>
+    <p class="pd-loader__message">Getting the debate floor ready</p>
+    <div class="pd-loader__track" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var loader = document.querySelector("[data-pd-loader]");
+  if (!loader) {
+    root.classList.remove("pd-loading");
+    return;
+  }
+
+  function hideLoader() {
+    var fontsReady = document.fonts && document.fonts.ready
+      ? document.fonts.ready
+      : Promise.resolve();
+
+    fontsReady.then(function () {
+      requestAnimationFrame(function () {
+        root.classList.add("pd-loading-done");
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.setTimeout(function () {
+          loader.remove();
+          root.classList.remove("pd-loading", "pd-loading-done");
+        }, reducedMotion ? 1 : 500);
+      });
+    });
+  }
+
+  if (document.readyState === "complete") {
+    hideLoader();
+  } else {
+    window.addEventListener("load", hideLoader, { once: true });
+  }
+})();
+</script>
