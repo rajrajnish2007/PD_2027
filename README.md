@@ -40,6 +40,3 @@ confirmation email; a failed email send is reported to the user and is not
 saved. SMTP acceptance does not guarantee eventual delivery to the recipient's
 inbox.
 
-SQLite is retained from the current project configuration; use a managed
-database for deployments that need concurrent writes or multiple application
-replicas.
