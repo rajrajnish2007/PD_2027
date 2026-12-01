@@ -12,7 +12,8 @@ Copy `.env.example` to `.env.production` and replace every placeholder with
 real values. Keep `.env.production` private and never commit it. The example
 assumes a trusted HTTPS reverse proxy that replaces `X-Forwarded-Proto` with
 the actual protocol; only enable `DJANGO_TRUST_X_FORWARDED_PROTO` when that is
-true. Enable HSTS only after HTTPS is working correctly for the whole site.
+true. Set `DJANGO_CSRF_TRUSTED_ORIGINS` to the full HTTPS origin of the site.
+Enable HSTS only after HTTPS is working correctly for the whole site.
 For Gmail SMTP, use an app password, not the account password.
 
 Run database migrations before starting the service, and keep the SQLite
