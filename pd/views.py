@@ -25,22 +25,19 @@ def register_institutional(request):
                     "We'll contact you soon with further details.\n\n"
                     "Regards,\nAlcheringa"
                 ),
-                from_email=(
-                    getattr(settings, "EMAIL_HOST_USER", None)
-                    or getattr(settings, "DEFAULT_FROM_EMAIL", None)
-                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[instance.email],
                 fail_silently=True,
             )
 
-            return redirect('registration:home')
+            return redirect("registration:register_institutional")
         else:
             messages.error(request, "Please correct the errors below.")
     else:
         form = InstitutionalTeamForm()
 
     return render(request, "registration/register_institutional.html", {"form": form})
-    #RAJNISH END
+    #RAJNISH END 
 
 
 #Ashmitha START
@@ -67,16 +64,12 @@ def register_adjudicator(request):
                     "We’ll contact you soon with the next steps.\n\n"
                     "Regards,\nAlcheringa"
                 ),
-                from_email=(
-                    getattr(settings, "EMAIL_HOST_USER", None)
-                    or getattr(settings, "DEFAULT_FROM_EMAIL", None)
-                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[instance.email],
                 fail_silently=True,
             )
-
-            return redirect("registration:home")
-
+            
+            return redirect("registration:register_adjudicator")
     else:
         form = IndependentAdjudicatorForm()
 
@@ -108,15 +101,12 @@ def register_cross(request):
                     "We'll contact you soon with further details.\n\n"
                     "Regards,\nAlcheringa"
                 ),
-                from_email=(
-                    getattr(settings, "EMAIL_HOST_USER", None)
-                    or getattr(settings, "DEFAULT_FROM_EMAIL", None)
-                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[instance.email],
                 fail_silently=True,
             )
 
-            return redirect('registration:home')
+            return redirect("registration:register_cross")
         else:
             messages.error(request, "Please correct the errors below.")
     else:
