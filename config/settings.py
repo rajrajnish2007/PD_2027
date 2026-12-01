@@ -22,10 +22,10 @@ load_dotenv(BASE_DIR / ".env")
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in ("true", "1", "yes")
 
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+SECRET_KEY = os.environ.get("SECRET_KEY")
 if not SECRET_KEY:
     if not DEBUG:
-        raise RuntimeError("DJANGO_SECRET_KEY must be set when DEBUG is disabled.")
+        raise RuntimeError("SECRET_KEY must be set when DEBUG is disabled.")
     SECRET_KEY = "django-insecure-local-development-only"
 
 ALLOWED_HOSTS = [

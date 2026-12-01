@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 RUN mkdir -p /app/data \
-    && DJANGO_SECRET_KEY=build-only-secret python manage.py collectstatic --noinput \
+    && SECRET_KEY=build-only-secret python manage.py collectstatic --noinput \
     && adduser --disabled-password --gecos "" app \
     && chown -R app:app /app
 
