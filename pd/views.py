@@ -39,7 +39,7 @@ def register_institutional(request):
     else:
         form = InstitutionalTeamForm()
 
-    return render(request, "register_institutional.html", {"form": form})
+    return render(request, "registration/register_institutional.html", {"form": form})
     #RAJNISH END
 
 
@@ -82,7 +82,7 @@ def register_adjudicator(request):
 
     return render(
         request,
-        "pd/register_adjudicator.html",
+        "registration/register_adjudicator.html",
         {"form": form}
     )
 #Ashmitha END
@@ -122,5 +122,5 @@ def register_cross(request):
     else:
         form = CrossTeamForm()
 
-    return render(request, "register_cross.html", {"form": form})
+    return render(request, "registration/register_cross.html", {"form": form})
 # RAJNISH END

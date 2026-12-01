@@ -62,8 +62,8 @@
         <p class="leading-none"><span class="text-[48px] md:text-[70px]">₹900</span><span class="text-[16px] md:text-[24px]"> per Head for 4 days</span></p>
         <h3 class="mt-12 text-[24px] md:mt-[100px] md:text-[36px]">For Participants only</h3>
         <p class="mt-6 max-w-[380px] text-[16px] leading-snug md:mt-[40px] md:text-[24px]">Stay close to the action, live the debate experience.</p>
-        {# TODO: there is no participant registration form yet — point this at it once it exists #}
-        {% include "sections/_shift_button.html" with href="#" label="Register as a participant" %}
+        {% url 'registration:register_cross' as participant_url %}
+        {% include "sections/_shift_button.html" with href=participant_url label="Register as a participant" %}
       </div>
     </article>
   </div>
