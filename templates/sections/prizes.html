@@ -21,12 +21,9 @@
          aria-roledescription="carousel"
          aria-label="Prizes. Use the left and right arrow keys, swipe, or click a card.">
 
-      {# Decorative glass cards at the far ends of the fan (Rectangle 5 / Rectangle 9 in Figma) #}
-      <div aria-hidden="true" class="pd-glass absolute inset-0 rounded-[20px] bg-pd-emerald/50" data-fan-deco="-2"></div>
-      <div aria-hidden="true" class="pd-glass absolute inset-0 rounded-[20px] bg-pd-teal/50" data-fan-deco="2"></div>
-
-      {# Prize cards. Order matters: the middle one (data-fan-start) is centred first. #}
-      <article class="absolute inset-0 cursor-pointer select-none" data-fan-card aria-roledescription="slide" aria-label="Best 3 Speaker Award, ₹24,000">
+      {% comment %} Prize cards. Order matters: the middle one (data-fan-start) is centred first.
+         sections.js clones these to make the fan an endless loop, so only write each prize once. {% endcomment %}
+      <article class="absolute inset-0 cursor-pointer select-none" data-fan-card aria-roledescription="slide" aria-label="Best 3 Speaker Awards, ₹50,000">
         <div class="pd-glass flex h-full flex-col rounded-[20px] bg-pd-pink/50 px-[70px] pt-[90px] font-yoon text-white" data-fan-inner>
           <p class="text-[36px] leading-tight">Best 3 speaker<br>Awards</p>
           <p class="mt-[56px] text-[70px] leading-none">₹50,000</p>
@@ -34,7 +31,7 @@
         </div>
       </article>
 
-      <article class="absolute inset-0 cursor-pointer select-none" data-fan-card data-fan-start aria-roledescription="slide" aria-label="Winner, ₹80,000">
+      <article class="absolute inset-0 cursor-pointer select-none" data-fan-card data-fan-start aria-roledescription="slide" aria-label="Winning Teams, ₹70,000">
         <div class="pd-glass flex h-full flex-col rounded-[20px] bg-pd-card-green/50 px-[70px] pt-[90px] font-yoon text-white" data-fan-inner>
           <p class="text-[36px] leading-tight">Winning Teams</p>
           <p class="mt-[56px] text-[70px] leading-none">₹70,000</p>
@@ -42,7 +39,7 @@
         </div>
       </article>
 
-      <article class="absolute inset-0 cursor-pointer select-none" data-fan-card aria-roledescription="slide" aria-label="Best 3 Adjudicator Award, ₹1,30,000">
+      <article class="absolute inset-0 cursor-pointer select-none" data-fan-card aria-roledescription="slide" aria-label="Best 3 Adjudicator Awards, ₹30,000+">
         <div class="pd-glass flex h-full flex-col rounded-[20px] bg-pd-lime/50 px-[70px] pt-[90px] font-yoon text-white" data-fan-inner>
           <p class="text-[36px] leading-tight">Best 3 Adjudicator<br>Awards</p>
           <p class="mt-[56px] text-[70px] leading-none">₹30,000+</p>
