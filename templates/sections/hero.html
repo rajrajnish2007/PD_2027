@@ -35,13 +35,19 @@
       </p>
     </div>
 
-    {# Register (shift button) #}
-    <div class="relative z-10 mt-8 flex justify-center pb-16 md:absolute md:inset-x-0 md:bottom-[6.9%] md:mt-0 md:pb-0" data-hero-cta>
-      <a href="#registration-fee" aria-label="Register" class="inline-flex items-center gap-[10px]" data-shift>
-        <span data-shift-pill class="inline-flex h-[44px] w-[180px] items-center justify-center rounded-[16px] bg-pd-pink font-milker text-[22px] leading-none uppercase text-white md:h-[58px] md:w-[258px] md:text-[32px]">Register</span>
-        <span data-shift-icon class="inline-flex size-[44px] items-center justify-center rounded-[14px] bg-pd-pink md:size-[58px] md:rounded-[16px]">
-          <svg viewBox="0 0 59 59" class="size-[60%]" fill="none" aria-hidden="true"><path d="M40 40V20H20M40 20L20 39.4" stroke="white" stroke-width="5" stroke-linecap="round"/></svg>
+    {# Hero CTAs: the Guidelines button sits directly below Register, as in the Figma handoff. #}
+    <div class="relative z-10 mt-8 flex flex-col items-center justify-center gap-[18px] pb-16 md:absolute md:inset-x-0 md:mt-0 md:pb-0 pd-hero-cta" data-hero-cta>
+      <a href="#registration-fee" aria-label="Register" class="pd-shift-button" data-shift>
+        <span data-shift-icon class="pd-shift-icon">
+          <svg data-shift-arrow viewBox="0 0 59 59" class="pd-shift-arrow" fill="none" aria-hidden="true"><path d="M40 40V20H20M40 20L20 39.4" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
         </span>
+        <span data-shift-pill class="pd-shift-pill">Register</span>
+      </a>
+      <a href="https://pd26.alcheringa.co.in/static/pdf/guidelines.pdf"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Open Parliamentary Debate guidelines PDF in a new tab"
+         class="pd-guidelines-link">
+        Guidelines
       </a>
     </div>
 

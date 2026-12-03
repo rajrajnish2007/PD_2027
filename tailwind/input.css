@@ -69,6 +69,185 @@
 }
 
 @layer components {
+  /* Figma Hero CTA: compact outlined Guidelines button below the primary Register CTA. */
+  .pd-guidelines-link {
+    display: inline-flex;
+    width: 157px;
+    height: 39px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-pd-cream);
+    border-radius: 20px;
+    color: var(--color-pd-cream);
+    font-family: var(--font-yoon);
+    font-size: 20px;
+    line-height: 1;
+    transition: color 200ms ease, background-color 200ms ease;
+  }
+  .pd-guidelines-link:hover {
+    background-color: var(--color-pd-cream);
+    color: var(--color-pd-ink);
+  }
+  .pd-guidelines-link:focus-visible {
+    outline: 2px solid var(--color-pd-lime);
+    outline-offset: 4px;
+  }
+
+
+  /* Framer Shift Button adaptation: variable-width label + fixed arrow tile.
+     Register keeps the Figma dimensions while longer labels grow naturally. */
+  .pd-shift-button {
+    /* Framer Shift Button controls. Change them here, or per button with
+       style="--shift-bg:#c1ff00; --shift-font:#161616; --shift-icon:#161616; --shift-font-size:28px" */
+    --shift-bg: var(--color-pd-pink);        /* BG Color   */
+    --shift-icon: #fff;                      /* Icon Color */
+    --shift-font: #fff;                      /* Font Color */
+    --shift-font-size: 22px;                 /* Font Size  */
+    --shift-tilt: -6deg;                     /* label tilt while hovered (0deg = no tilt) */
+    display: inline-flex;
+    width: max-content;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pd-shift-pill {
+    display: inline-flex;
+    min-width: 180px;
+    height: 44px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 31px;
+    border-radius: 999px;
+    background: var(--shift-bg);
+    color: var(--shift-font);
+    font-family: var(--font-milker);
+    font-size: var(--shift-font-size);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .pd-shift-icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2; /* the circle slides over the label while they swap */
+    background: var(--shift-bg);
+    color: var(--shift-icon);
+    will-change: transform;
+  }
+  .pd-shift-arrow {
+    display: block;
+    width: 68%;
+    height: 68%;
+    overflow: visible;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .pd-shift-button:focus-visible {
+    outline: 2px solid var(--color-pd-lime);
+    outline-offset: 5px;
+    border-radius: 999px;
+  }
+  /* start with the label on the left and the circle on the right instead */
+  .pd-shift-button[data-shift-start="label"] { flex-direction: row-reverse; }
+  @media (min-width: 768px) {
+    .pd-shift-button { --shift-font-size: 32px; }
+    .pd-shift-pill {
+      min-width: 258px;
+      height: 58px;
+      padding-inline: 43px;
+    }
+    .pd-shift-icon {
+      width: 58px;
+      height: 58px;
+      flex-basis: 58px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pd-shift-pill, .pd-shift-icon, .pd-shift-arrow { transition: none !important; }
+  }
+
+  /* ---------- Hamburger + expanding mobile menu ----------
+     Bars are positioned here and morphed into a cross by GSAP (hero.js).
+     Menu links: YDYoonche, 24px, centre aligned. */
+  .pd-burger-bar {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    margin: -1px 0 0 -10px;
+    border-radius: 2px;
+    background: var(--color-pd-cream);
+    will-change: transform;
+  }
+  .pd-burger-bar[data-nav-bar="1"] { transform: translateY(-6px); }
+  .pd-burger-bar[data-nav-bar="3"] { transform: translateY(6px); }
+  .pd-burger:focus-visible {
+    outline: 2px solid var(--color-pd-lime);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  /* display is toggled by the hidden / flex classes (hero.js), so it is not set here */
+  .pd-menu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 56px;
+    height: calc(100vh - 56px);
+    height: calc(100dvh - 56px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 0 24px;
+    background: var(--color-pd-ink);
+    text-align: center;
+  }
+  .pd-menu-link {
+    display: block;
+    font-family: var(--font-yoon);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-pd-cream);
+    transition: color 200ms ease, background-color 200ms ease;
+  }
+  .pd-menu-link:hover,
+  .pd-menu-link:focus-visible { color: var(--color-pd-pink); }
+  .pd-menu-link:focus-visible {
+    outline: 2px solid var(--color-pd-lime);
+    outline-offset: 6px;
+    border-radius: 8px;
+  }
+  .pd-menu-register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 54px;
+    margin-top: 16px;
+    border-radius: 16px;
+    background: var(--color-pd-pink);
+    color: #fff;
+  }
+  .pd-menu-register:hover,
+  .pd-menu-register:focus-visible {
+    background: var(--color-pd-lime);
+    color: var(--color-pd-ink);
+  }
+
   /* Figma "GLASS" effect on the prize cards: 50% colour fill + 4px blur + light edge */
   .pd-glass {
     -webkit-backdrop-filter: blur(4px);
@@ -92,5 +271,20 @@
   html.pd-has-cursor a,
   html.pd-has-cursor button {
     cursor: none;
+  }
+}
+
+
+/* Desktop Hero CTA placement matches Figma's 1440×1024 Hero frame.
+   The inner hero stage begins below the 94px navigation strip, so the extra
+   4px compensates for its content-box height when resolving the bottom %. */
+@media (min-width: 768px) {
+  .pd-hero-cta {
+    bottom: calc(4.2% + 4px);
+  }
+
+  /* Figma aligns Guidelines with the Register pill, not the full pill+arrow row. */
+  .pd-guidelines-link {
+    transform: translateX(30px);
   }
 }

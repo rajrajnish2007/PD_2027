@@ -53,6 +53,34 @@
     });
     nav.addEventListener("focusin", function () { show(true); });
 
+    // In-page navigation: keep the same page and smoothly move to the target
+    // section instead of making the browser jump immediately.
+    nav.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      var href = link.getAttribute("href");
+      if (!href || href === "#") return;
+
+      var targetId;
+      try { targetId = decodeURIComponent(href.slice(1)); }
+      catch (_) { return; }
+      var target = document.getElementById(targetId);
+      if (!target) return; // Leave external/other-page anchors to the browser.
+
+      event.preventDefault();
+      show(true);
+
+      var navOffset = targetId === "about-us" ? 0 : nav.offsetHeight + 12;
+      var destination = window.pageYOffset + target.getBoundingClientRect().top - navOffset;
+      if (window.location.hash !== href) window.history.pushState(null, "", href);
+
+      window.scrollTo({
+        top: Math.max(0, destination),
+        behavior: prefersReduced() ? "auto" : "smooth",
+      });
+    });
+
     // Scramble
     nav.querySelectorAll("[data-scramble]").forEach(function (link) {
       var word = link.textContent.trim();
@@ -100,36 +128,85 @@
       });
     });
 
-    // Mobile menu
+    // Mobile menu: hamburger morphs into a cross while the menu expands as a
+    // circle out of the button; the links then reveal one after another.
     var toggle = nav.querySelector("[data-nav-toggle]");
     var menu = nav.querySelector("[data-nav-menu]");
     if (toggle && menu) {
-      var bars = function (n) { return toggle.querySelector('[data-nav-bar="' + n + '"]'); };
+      var bar = function (n) { return toggle.querySelector('[data-nav-bar="' + n + '"]'); };
+      var bar1 = bar(1), bar2 = bar(2), bar3 = bar(3);
+      var items = gsap.utils.toArray(menu.querySelectorAll("[data-nav-link]"));
+      gsap.set(bar1, { y: -6 });
+      gsap.set(bar3, { y: 6 });
+
+      // Hamburger -> cross (paused timeline: play = open, reverse = close)
+      var burger = gsap.timeline({ paused: true, defaults: { ease: "power3.inOut" } });
+      burger
+        .to(bar2, { scaleX: 0, autoAlpha: 0, duration: 0.2 }, 0)
+        .to([bar1, bar3], { y: 0, duration: 0.25 }, 0)
+        .to(bar1, { rotation: 45, duration: 0.45, ease: "back.out(2)" }, 0.18)
+        .to(bar3, { rotation: -45, duration: 0.45, ease: "back.out(2)" }, 0.18);
+
+      // Centre of the hamburger, measured inside the menu panel: where the circle grows from
+      var origin = function () {
+        var t = toggle.getBoundingClientRect();
+        var m = menu.getBoundingClientRect();
+        var x = t.left + t.width / 2 - m.left;
+        var y = t.top + t.height / 2 - m.top;
+        var w = m.width, h = m.height;
+        var r = Math.ceil(Math.max(
+          Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, h - y), Math.hypot(w - x, h - y)
+        )) + 2;
+        return { x: x, y: y, r: r };
+      };
+      var circle = function (o, radius) {
+        return "circle(" + radius + "px at " + o.x + "px " + o.y + "px)";
+      };
+
       var setMenu = function (open) {
         menuOpen = open;
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
         toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         menu.inert = !open;
         html.style.overflow = open ? "hidden" : "";
-        bars(1).style.translate = bars(3).style.translate = open ? "0 0" : "";
-        bars(1).style.transform = open ? "rotate(45deg)" : "";
-        bars(3).style.transform = open ? "rotate(-45deg)" : "";
-        bars(2).style.opacity = open ? "0" : "";
+
+        var quick = prefersReduced();
+        gsap.killTweensOf([menu].concat(items));
+
+        if (quick) burger.progress(open ? 1 : 0);
+        else if (open) burger.play();
+        else burger.reverse();
+
         if (open) {
           menu.classList.remove("hidden");
           menu.classList.add("flex");
-          gsap.fromTo(menu, { autoAlpha: 0 }, { autoAlpha: 1, duration: prefersReduced() ? 0 : 0.3 });
-          gsap.from(menu.children, { y: 30, autoAlpha: 0, duration: prefersReduced() ? 0 : 0.5, ease: "power3.out", stagger: 0.06 });
+          var o = origin(); // measure after it is displayed, otherwise the panel has no size yet
+          gsap.set(menu, { autoAlpha: 1 });
+          gsap.fromTo(menu,
+            { clipPath: circle(o, 0) },
+            { clipPath: circle(o, o.r), duration: quick ? 0 : 0.75, ease: "power3.inOut" });
+          gsap.fromTo(items,
+            { y: 36, rotationX: -55, autoAlpha: 0, transformPerspective: 700, transformOrigin: "50% 100%" },
+            { y: 0, rotationX: 0, autoAlpha: 1, duration: quick ? 0 : 0.7, delay: quick ? 0 : 0.3,
+              ease: "power3.out", stagger: quick ? 0 : 0.07 });
         } else {
+          var c = origin();
+          gsap.to(items, { autoAlpha: 0, y: -12, duration: quick ? 0 : 0.2, stagger: quick ? 0 : { each: 0.025, from: "end" } });
           gsap.to(menu, {
-            autoAlpha: 0,
-            duration: prefersReduced() ? 0 : 0.25,
-            onComplete: function () { menu.classList.add("hidden"); menu.classList.remove("flex"); },
+            clipPath: circle(c, 0),
+            duration: quick ? 0 : 0.55,
+            delay: quick ? 0 : 0.1,
+            ease: "power3.inOut",
+            onComplete: function () {
+              menu.classList.add("hidden");
+              menu.classList.remove("flex");
+              gsap.set(menu, { autoAlpha: 0 });
+            },
           });
         }
       };
       toggle.addEventListener("click", function () { setMenu(!menuOpen); });
-      menu.querySelectorAll("[data-nav-link]").forEach(function (a) {
+      items.forEach(function (a) {
         a.addEventListener("click", function () { setMenu(false); });
       });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen) setMenu(false); });

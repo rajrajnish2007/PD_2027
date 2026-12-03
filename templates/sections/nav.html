@@ -26,21 +26,22 @@
       </li>
     </ul>
 
-    {# Mobile menu button #}
-    <button type="button" class="relative flex size-10 items-center justify-center md:hidden"
+    {# Mobile menu button: the three bars morph into a cross (GSAP, hero.js) #}
+    <button type="button" class="pd-burger relative z-10 flex size-10 items-center justify-center md:hidden"
             aria-expanded="false" aria-controls="pd-mobile-menu" aria-label="Open menu" data-nav-toggle>
-      <span class="absolute h-[2px] w-5 -translate-y-[6px] bg-pd-cream transition-transform duration-300" data-nav-bar="1"></span>
-      <span class="absolute h-[2px] w-5 bg-pd-cream transition-opacity duration-300" data-nav-bar="2"></span>
-      <span class="absolute h-[2px] w-5 translate-y-[6px] bg-pd-cream transition-transform duration-300" data-nav-bar="3"></span>
+      <span class="pd-burger-bar" data-nav-bar="1"></span>
+      <span class="pd-burger-bar" data-nav-bar="2"></span>
+      <span class="pd-burger-bar" data-nav-bar="3"></span>
     </button>
   </nav>
 
-  {# Mobile full-screen menu #}
-  <div id="pd-mobile-menu" class="fixed inset-x-0 bottom-0 top-[56px] hidden flex-col items-center justify-center gap-8 bg-pd-ink md:hidden" data-nav-menu inert>
-    <a href="#about-us" class="font-milker text-[32px] uppercase text-pd-cream" data-nav-link>About us</a>
-    <a href="#highlights" class="font-milker text-[32px] uppercase text-pd-cream" data-nav-link>Highlights</a>
-    <a href="#prizes" class="font-milker text-[32px] uppercase text-pd-cream" data-nav-link>Prizes</a>
-    <a href="#contact-us" class="font-milker text-[32px] uppercase text-pd-cream" data-nav-link>Contact us</a>
-    <a href="#registration-fee" class="mt-4 inline-flex h-[54px] w-[220px] items-center justify-center rounded-[16px] bg-pd-pink font-milker text-[28px] uppercase text-white" data-nav-link>Register</a>
+  {% comment %} Mobile menu: expands out of the hamburger as a circle, links reveal one after another.
+     Links are YDYoonche 24px, centre aligned (.pd-menu-link in tailwind.css). {% endcomment %}
+  <div id="pd-mobile-menu" class="pd-menu hidden md:hidden" data-nav-menu inert>
+    <a href="#about-us" class="pd-menu-link" data-nav-link>About us</a>
+    <a href="#highlights" class="pd-menu-link" data-nav-link>Highlights</a>
+    <a href="#prizes" class="pd-menu-link" data-nav-link>Prizes</a>
+    <a href="#contact-us" class="pd-menu-link" data-nav-link>Contact us</a>
+    <a href="#registration-fee" class="pd-menu-link pd-menu-register" data-nav-link>Register</a>
   </div>
 </header>

@@ -358,26 +358,74 @@
 
   /* ------------------------------------------------------------------
    * 4. SHIFT BUTTONS  [data-shift]
-   *    Figma: "Shift button animation" / "Same button animation"
-   *    (ref: Shift Button — shifts left with a springy bounce and the
-   *    arrow turns to point the way).
+   *    Figma: "Shift button animation" (ref: Framer Shift Button).
+   *    Measured from the Framer demo: at rest the round arrow button sits on
+   *    the left and the label on the right. On hover they swap places with a
+   *    springy bounce, the label tilting a few degrees as it goes. The arrow
+   *    itself stays pointing up-right. Add data-shift-start="label" for the
+   *    mirrored version (label first, circle second).
+   *    CSS controls: --shift-bg, --shift-icon, --shift-font, --shift-font-size,
+   *    --shift-tilt (see tailwind.css). The distances are measured on every
+   *    hover, so any title length works.
    * ------------------------------------------------------------------ */
   function initShiftButtons() {
     document.querySelectorAll("[data-shift]").forEach(function (btn) {
       var pill = btn.querySelector("[data-shift-pill]");
       var icon = btn.querySelector("[data-shift-icon]");
-      var on = function () {
-        if (prefersReduced()) return;
-        gsap.to(pill, { x: -10, duration: 0.7, ease: "elastic.out(1, 0.45)" });
-        gsap.to(icon, { x: 6, rotation: 45, duration: 0.7, ease: "elastic.out(1, 0.45)" });
-      };
-      var off = function () {
-        gsap.to([pill, icon], { x: 0, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.5)" });
-      };
-      btn.addEventListener("mouseenter", on);
-      btn.addEventListener("focus", on);
-      btn.addEventListener("mouseleave", off);
-      btn.addEventListener("blur", off);
+      var arrow = btn.querySelector("[data-shift-arrow]");
+      if (!pill || !icon) return;
+
+      var dir = btn.getAttribute("data-shift-start") === "label" ? -1 : 1;
+      var hovering = false;
+      var focusing = false;
+      var active = false;
+
+      function animate(nextActive) {
+        if (active === nextActive) return;
+        active = nextActive;
+        gsap.killTweensOf([pill, icon]);
+        if (arrow) gsap.set(arrow, { clearProps: "transform" });
+
+        if (prefersReduced()) {
+          gsap.set([pill, icon], { x: 0, rotation: 0 });
+          return;
+        }
+
+        if (nextActive) {
+          var style = getComputedStyle(btn);
+          var gap = parseFloat(style.columnGap) || 0;
+          var tilt = parseFloat(style.getPropertyValue("--shift-tilt"));
+          if (isNaN(tilt)) tilt = -6;
+          // swap places: the circle travels across the label, the label moves into the circle's spot
+          gsap.to(icon, { x: dir * (pill.offsetWidth + gap), duration: 0.65, ease: "back.out(1.3)", overwrite: true });
+          gsap.to(pill, { x: -dir * (icon.offsetWidth + gap), duration: 0.65, ease: "back.out(2)", overwrite: true });
+          gsap.to(pill, { rotation: tilt, duration: 0.55, ease: "back.out(2.5)", overwrite: "auto" });
+        } else {
+          gsap.to([icon, pill], { x: 0, duration: 0.55, ease: "back.out(1.3)", overwrite: true });
+          gsap.to(pill, { rotation: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" });
+        }
+      }
+
+      function sync() { animate(hovering || focusing); }
+
+      btn.addEventListener("pointerenter", function (event) {
+        if (event.pointerType !== "mouse") return;
+        hovering = true;
+        sync();
+      });
+      btn.addEventListener("pointerleave", function () {
+        hovering = false;
+        sync();
+      });
+      btn.addEventListener("focusin", function () {
+        focusing = true;
+        sync();
+      });
+      btn.addEventListener("focusout", function (event) {
+        if (event.relatedTarget && btn.contains(event.relatedTarget)) return;
+        focusing = false;
+        sync();
+      });
     });
   }
 
